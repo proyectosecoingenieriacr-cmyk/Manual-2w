@@ -1,0 +1,134 @@
+
+[TEXT]
+El uso de la plataforma 2workersInicio de sesion: https://2workers.me/
+
+[IMAGE: image12.png]
+
+[TEXT]
+Usuario: airecostarica@gmail.comContraseña: Pass.123Al iniciiar 2workers nos encontramos en el calendario de la aplicacion alli podemos ver que las tareas asignadas tienen colores
+
+[IMAGE: image26.png]
+
+[TEXT]
+Los colores que podemos ver nos indican el status de la tarea  Abierto: RojoEn Camino: AzulEn Ejecucion: VerdePausada: RosaCompletando con Pendientes: AmarilloCompletando sin Pendientes: GrisAl Pararse arriba de una tarea nos da la información basica de ese trabajo
+
+[IMAGE: image22.png]
+
+[TEXT]
+2. Asignacion de TareasLa base de datos de 2workers es bastante completa por lo cual la mayoria de nuestros clientes recurrentes ya se encuentran registrados, es importante tomarse el tiempo de verificar si el clinete ya existe ya sea por su razon sociial o su nombre comercialPasos para la creacion de una tarea1. Creacion del Cliente: Nos Dirigimos a Registros - Clientes y Proveedores - Clientes
+
+[IMAGE: image23.png]
+
+[TEXT]
+Al entrar le damos Adicionar Cliente Se deben llenar los datos correctamente Nombre y Apellido, Nro de Telefono si lo tienes, si es nombre de algun cliente particular agregar entre parentesis alguna referencia si tiene contacto de empresa etc
+
+[IMAGE: image1.png]
+
+[TEXT]
+En el caso de la direccion se necesita con latitud y longitud esta se saca copiando la direccion que el cliente dio por enlace y extrayendo las coordenadas que te proporciona el CRM
+
+[IMAGE: image25.png]
+
+[TEXT]
+Confirmas que ambas ubicaciones manden al mismo lugar en Maps como en 2workers y colocas numero de casa, o si es un condominio el nombre, referencias cercanas etc
+
+[IMAGE: image10.png]
+
+[IMAGE: image8.png]
+
+[TEXT]
+Teniendo la informacion que te proporciono el vendedor guardas los resultados
+
+[IMAGE: image15.png]
+
+[TEXT]
+Luego vas a la parte de inventarios y servicios y creas un nuevo equipo para la tarea a realizar
+
+[IMAGE: image28.jpg]
+
+[TEXT]
+Agregas uno nuevo
+
+[IMAGE: image16.png]
+
+[TEXT]
+Si te dicen para que area sera colocas el nombre, ejemplo, sala- comedor, Habitacion principal, Cuarto de ninos etc y debes buscar el cliente que creaste anteriormente
+
+[IMAGE: image20.png]
+
+[IMAGE: image17.png]
+
+[TEXT]
+En el caso de los equipos que se estan suministrando para instalar actualizas los datos del tipo de equipo y seriales
+
+[IMAGE: image27.png]
+
+[TEXT]
+Guardas para que tengas todos los cambios realizados
+
+[IMAGE: image5.png]
+
+[TEXT]
+y vuelves al inicio para crear la tarea nueva dandole en Adicionar tarea
+
+[IMAGE: image24.png]
+
+[TEXT]
+Colocas ColaboradorEl equipo que realizara el trabajo (Grupo A, Grupo B o Grupo C o Principal)Fecha de la tarea Hora aproximada de la visita tipo de tarea, hay varias opciones asi que debes seleccionar la que se vaya a realizar
+
+[IMAGE: image2.png]
+
+[TEXT]
+y el formulario depende de los datos que necesitas que ellos llenen
+
+[IMAGE: image4.png]
+
+[TEXT]
+Alguna descripcion que este en la orden de servicio o que te proporcione el vendedor y tipo de check in manual (Ellos deben marcar cuando lleguen)
+
+[IMAGE: image18.png]
+
+[TEXT]
+Cambias a ubicacion para buscar el cliente que creaste previamente y tambien aparecen clientes creados previamente
+
+[IMAGE: image3.png]
+
+[TEXT]
+Cambias a EQuipos, y selecciona el que creaste y guardas
+
+[IMAGE: image19.png]
+
+[TEXT]
+Confirmas que el grupo al que asignaste la tarea este correcto, la direccion y en caso de necesitar finalizar manual, editar alguna observacion o finalizar manualmente lo puedes hacer
+
+[IMAGE: image9.png]
+
+[TEXT]
+Para ver el proceso de llenado le puedes dar a mas informacion y te despliega los formularios y la informacion actualizada, es importante que revises que seleccionaron el equipo que corresponde, en caso de mantenimientos de varios equipos que la descripcion de la ubicacion o el nro sea igual a lo que ellos seleccionan
+
+[IMAGE: image14.png]
+
+[TEXT]
+Cuando copias el OS Digital debes copiar ese link y abrirlo en otra pestana y te da el informe que se comparte al cliente final
+
+[IMAGE: image6.png]
+
+[TEXT]
+Esta es la vista de los equipos que no se han llenado aunEn caso de nuevos tecnicos y que se deba actualizar la informacion o quieres buscar que contiene cada formulario
+
+[IMAGE: image21.png]
+
+[TEXT]
+En esta seccion buscas el que necesites o vayas a modificar
+
+[IMAGE: image7.png]
+
+[TEXT]
+En caso de no tener contacto por tiempo prolongado y desees saber donde estan: Operación- Mapa (Los numeros de la empresa siempre deben tener el GPS activado)
+
+[IMAGE: image13.png]
+
+[TEXT]
+Puedes filtrar para saber donde esta cada grupo y ver si estan en la ubicacion correcta o si se encuentran en otro lugar, puedes filtrar por cliente, por tareas de campo o que te muestre todas, Verde Indica que estan en el sitio de la tarea
+
+[IMAGE: image11.png]

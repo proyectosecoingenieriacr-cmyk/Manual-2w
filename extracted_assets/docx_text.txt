@@ -1,0 +1,16 @@
+[[IMAGE_PLACEHOLDER]]
+El uso de la plataforma 2workershttps://2workers.me/
+Usuario: airecostarica@gmail.com
+[[IMAGE_PLACEHOLDER]]
+Contraseña: Pass.123Los colores que podemos ver nos indican el status de la tarea
+Abierto: Rojo
+[[IMAGE_PLACEHOLDER]]
+Al Pararse arriba de una tarea nos da la información basica de ese trabajo2. Asignacion de TareasAl entrar le damos Adicionar Cliente Se deben llenar los datos correctamente
+[[IMAGE_PLACEHOLDER]]
+En el caso de la direccion se necesita con latitud y longitud esta se saca copiando la direccion que el cliente dio por enlace y extrayendo las coordenadas que te proporciona el CRMConfirmas que ambas ubicaciones manden al mismo lugar en Maps como en 2workers y colocas numero de casa, o si es un condominio el nombre, referencias cercanas etc
+[[IMAGE_PLACEHOLDER]]
+Teniendo la informacion que te proporciono el vendedor guardas los resultados Luego vas a la parte de inventarios y servicios y creas un nuevo equipo para la tarea a realizar Agregas uno nuevo Si te dicen para que area sera colocas el nombre, ejemplo, sala- comedor, Habitacion principal, Cuarto de ninos etc y debes buscar el cliente que creaste anteriormente En el caso de los equipos que se estan suministrando para instalar actualizas los datos del tipo de equipo y serialesGuardas para que tengas todos los cambios realizados  y vuelves al inicio para crear la tarea nueva dandole en Adicionar tarea Colocas Colaborador
+[[IMAGE_PLACEHOLDER]]
+y el formulario depende de los datos que necesitas que ellos llenen Alguna descripcion que este en la orden de servicio o que te proporcione el vendedor y tipo de check in manual (Ellos deben marcar cuando lleguen)
+[[IMAGE_PLACEHOLDER]]
+Cambias a ubicacion para buscar el cliente que creaste previamente y tambien aparecen clientes creados previamente Cambias a EQuipos, y selecciona el que creaste y guardas Confirmas que el grupo al que asignaste la tarea este correcto, la direccion y en caso de necesitar finalizar manual, editar alguna observacion o finalizar manualmente lo puedes hacer Para ver el proceso de llenado le puedes dar a mas informacion y te despliega los formularios y la informacion actualizada, es importante que revises que seleccionaron el equipo que corresponde, en caso de mantenimientos de varios equipos que la descripcion de la ubicacion o el nro sea igual a lo que ellos seleccionanCuando copias el OS Digital debes copiar ese link y abrirlo en otra pestana y te da el informe que se comparte al cliente final  Esta es la vista de los equipos que no se han llenado aunEn esta seccion buscas el que necesites o vayas a modificarEn caso de no tener contacto por tiempo prolongado y desees saber donde estan: Operación- Mapa (Los numeros de la empresa siempre deben tener el GPS activado)Puedes filtrar para saber donde esta cada grupo y ver si estan en la ubicacion correcta o si se encuentran en otro lugar, puedes filtrar por cliente, por tareas de campo o que te muestre todas, Verde Indica que estan en el sitio de la tarea
