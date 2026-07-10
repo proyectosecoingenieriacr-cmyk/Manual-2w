@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario Auvo (2workers) - Eco Ingeniería CR</title>
+    <style>
+        /* Importación de tipografía corporativa */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap');
+
+        /* Sistema de Diseño y Variables Corporativas */
+        :root {
+            --primary-color: #2167AF;    /* Azul Principal Eco */
+            --secondary-color: #6BB54E;  /* Verde Eco */
+            --accent-color: #1E97D1;     /* Celeste Acento */
+            --dark-color: #2C3E50;       /* Gris Oscuro / Texto */
+            --light-bg: #F8F9FA;         /* Fondo Gris Claro */
+            --white: #FFFFFF;
+            --border-radius: 8px;
+            --shadow: 0 4px 6px rgba(0,0,0,0.05), 0 1px 3px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+
+            /* Colores de Estado de Tareas de Auvo */
+            --status-abierto: #E74C3C;
+            --status-camino: #3498DB;
+            --status-ejecucion: #2ECC71;
+            --status-pausada: #E84393;
+            --status-pendientes: #F1C40F;
+            --status-completado: #95A5A6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--dark-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+
+        /* Encabezado Principal */
+        header {
+            background-color: var(--white);
+            border-bottom: 3px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .header-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 10px 20px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area img {
+            height: 60px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 900;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-text h1 span {
+            color: var(--secondary-color);
+        }
+
+        .logo-text p {
+            font-size: 11px;
+            font-weight: 500;
+            color: #7F8C8D;
+            letter-spacing: 1px;
+        }
+
+        .doc-title {
+            text-align: right;
+        }
+
+        .doc-title h2 {
+            font-size: 16px;
+            color: var(--dark-color);
+            font-weight: 700;
+        }
+
+        .doc-title p {
+            font-size: 12px;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* Layout Principal */
+        .main-layout {
+            display: flex;
+            max-width: 1400px;
+            margin: 20px auto;
+            gap: 25px;
+            padding: 0 20px;
+        }
+
+        /* Barra Lateral de Navegación */
+        aside {
+            width: 320px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            height: calc(100vh - 130px);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .sidebar-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 4px solid var(--primary-color);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 10px 35px 10px 15px;
+            border: 1.5px solid #BDC3C7;
+            border-radius: 20px;
+            font-family: inherit;
+            font-size: 13px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(33, 103, 175, 0.2);
+        }
+
+        .search-container svg {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            fill: #7F8C8D;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            padding: 10px 12px;
+            color: var(--dark-color);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-item a:hover, .nav-item.active a {
+            background-color: rgba(33, 103, 175, 0.08);
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .nav-item a svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            fill: currentColor;
+        }
+
+        /* Contenedor de Contenido Principal */
+        main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            min-width: 0; /* Previene desbordamiento */
+        }
+
+        .content-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+
+        /* Tipografía de Contenido */
+        h2.section-title {
+            color: var(--primary-color);
+            font-size: 22px;
+            font-weight: 700;
+            border-bottom: 2px solid var(--light-bg);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2.section-title svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--primary-color);
+        }
+
+        h3.subsection-title {
+            color: var(--dark-color);
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            border-left: 3px solid var(--secondary-color);
+            padding-left: 10px;
+        }
+
+        p {
+            font-size: 14px;
+            color: #5D6D7E;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        strong {
+            color: var(--dark-color);
+        }
+
+        /* Listas y pasos */
+        ol, ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #5D6D7E;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Cajas de Alerta Dinámicas (Estilo Eco) */
+        .info-box {
+            border-radius: var(--border-radius);
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 15px;
+            font-size: 13.5px;
+        }
+
+        .info-box p {
+            margin-bottom: 0;
+            color: inherit;
+            text-align: left;
+        }
+
+        .info-box svg {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            fill: currentColor;
+        }
+
+        .info-box.tip {
+            background-color: rgba(30, 151, 209, 0.08);
+            border-left: 4px solid var(--accent-color);
+            color: #1F618D;
+        }
+
+        .info-box.important {
+            background-color: rgba(107, 181, 78, 0.08);
+            border-left: 4px solid var(--secondary-color);
+            color: #1E6011;
+        }
+
+        .info-box.warning {
+            background-color: rgba(231, 76, 60, 0.08);
+            border-left: 4px solid var(--status-abierto);
+            color: #7B241C;
+        }
+
+        /* Contenedores de Capturas de Pantalla */
+        .screenshot-container {
+            background-color: var(--light-bg);
+            border: 1px solid #E5E8E8;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            margin: 20px 0;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .screenshot-container:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-color: #BDC3C7;
+        }
+
+        .screenshot-container img {
+            max-width: 100%;
+            max-height: 500px;
+            border-radius: 4px;
+            cursor: zoom-in;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .screenshot-container .caption {
+            font-size: 11px;
+            color: #7F8C8D;
+            margin-top: 8px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .screenshot-container .caption svg {
+            width: 12px;
+            height: 12px;
+            fill: currentColor;
+        }
+
+        /* Leyenda de Colores de Tarea */
+        .color-legend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .color-card {
+            background-color: var(--white);
+            border: 1px solid #E5E8E8;
+            border-radius: var(--border-radius);
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .color-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.15);
+        }
+
+        .color-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .color-name {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--dark-color);
+        }
+
+        .color-desc {
+            font-size: 11px;
+            color: #7F8C8D;
+        }
+
+        /* Estructuración de Coordenadas */
+        .coordinates-helper {
+            background-color: #FCF3CF;
+            border: 1px solid #F4D03F;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 13px;
+        }
+
+        .coordinates-helper pre {
+            background-color: rgba(0,0,0,0.05);
+            padding: 8px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            margin-top: 5px;
+            overflow-x: auto;
+        }
+
+        /* Botón de Impresión Flotante */
+        .print-btn {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(107, 181, 78, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            width: fit-content;
+            margin-top: 10px;
+        }
+
+        .print-btn:hover {
+            background-color: #5AA03F;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(107, 181, 78, 0.5);
+        }
+
+        .print-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Modal del Visualizador de Imágenes */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(44, 62, 80, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .image-modal-content {
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .image-modal.show .image-modal-content {
+            transform: scale(1);
+        }
+
+        .image-modal-caption {
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 15px;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: var(--white);
+            font-size: 35px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: #BDC3C7;
+            padding: 30px 20px;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 40px;
+            border-top: 4px solid var(--secondary-color);
+        }
+
+        footer p {
+            text-align: center;
+            color: #95A5A6;
+            margin-bottom: 5px;
+        }
+
+        /* Estilos de Utilidades */
+        .highlight-text {
+            background-color: #FCF3CF;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-layout {
+                flex-direction: column;
+            }
+            aside {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+            }
+            .sidebar-card {
+                overflow-y: visible;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .doc-title {
+                text-align: center;
+            }
+            .content-card {
+                padding: 20px;
+            }
+        }
+
+        /* --- ESTILOS DE IMPRESIÓN OPTIMIZADOS (Ctrl + P) --- */
+        @media print {
+            body {
+                background-color: var(--white);
+                color: #000000;
+                font-size: 12pt;
+                line-height: 1.5;
+            }
+
+            header {
+                position: relative;
+                border-bottom: 2px solid var(--primary-color);
+                box-shadow: none;
+            }
+
+            .header-container {
+                padding: 5px 0;
+            }
+
+            /* Ocultar elementos innecesarios en papel */
+            aside, .print-btn, .close-modal, .image-modal, .search-container {
+                display: none !important;
+            }
+
+            .main-layout {
+                display: block;
+                padding: 0;
+                margin: 0;
+                max-width: 100%;
+            }
+
+            main {
+                display: block;
+                width: 100%;
+            }
+
+            .content-card {
+                box-shadow: none;
+                padding: 0;
+                margin-bottom: 30px;
+                page-break-inside: avoid;
+            }
+
+            h2.section-title {
+                font-size: 18pt;
+                color: var(--primary-color) !important;
+                border-bottom: 1.5px solid var(--primary-color);
+                margin-top: 20px;
+                page-break-before: always; /* Cada sección principal inicia en una página nueva */
+            }
+
+            h2.section-title svg {
+                display: none; /* No imprimir SVGs decorativos */
+            }
+
+            h3.subsection-title {
+                font-size: 14pt;
+                border-left: 2px solid var(--secondary-color);
+                page-break-after: avoid; /* No dejar títulos huérfanos al final de página */
+            }
+
+            p {
+                font-size: 11pt;
+                color: #000000;
+            }
+
+            .info-box {
+                background-color: #F2F4F4 !important;
+                border: 1px solid #BDC3C7 !important;
+                border-left: 5px solid var(--primary-color) !important;
+                color: #000000 !important;
+                page-break-inside: avoid;
+            }
+
+            .info-box svg {
+                display: none;
+            }
+
+            .screenshot-container {
+                border: 1px solid #BDC3C7;
+                background-color: var(--white) !important;
+                page-break-inside: avoid;
+                margin: 15px 0;
+            }
+
+            .screenshot-container img {
+                max-height: 280px; /* Ajustar tamaño para que quepan en la página */
+                cursor: default;
+            }
+
+            .color-card {
+                border: 1px solid #BDC3C7;
+                background-color: var(--white) !important;
+                page-break-inside: avoid;
+            }
+
+            .color-badge {
+                border: 1.5px solid #000000;
+                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact;
+            }
+
+            footer {
+                display: block;
+                background-color: transparent;
+                color: #555555;
+                border-top: 1px solid #BDC3C7;
+                margin-top: 50px;
+                padding: 10px 0;
+                font-size: 9pt;
+            }
+
+            footer p {
+                color: #555555;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado Principal -->
+    <header>
+        <div class="header-container">
+            <div class="logo-area">
+                <img src="assets/logo-eco-ingenieria.png" alt="Logo Eco Ingeniería CR">
+                <div class="logo-text">
+                    <h1>Eco <span>Ingeniería</span></h1>
+                    <p>Climatización y Energía Solar</p>
+                </div>
+            </div>
+            <div class="doc-title">
+                <h2>Manual de Operación Auvo</h2>
+                <p>Uso Interno de Plataforma (2workers)</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Layout Principal -->
+    <div class="main-layout">
+        
+        <!-- Barra Lateral de Navegación -->
+        <aside>
+            <div class="sidebar-card">
+                <!-- Buscador Integrado -->
+                <div class="search-container">
+                    <input type="text" id="manualSearch" placeholder="Buscar en el manual...">
+                    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </div>
+
+                <!-- Menú de Secciones -->
+                <ul class="nav-menu">
+                    <li class="nav-item active" data-target="intro">
+                        <a href="#intro">
+                            <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                            Inicio y Calendario
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="clientes">
+                        <a href="#clientes">
+                            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            1. Gestión de Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="equipos">
+                        <a href="#equipos">
+                            <svg viewBox="0 0 24 24"><path d="M22 2H2v20l4-4h16V2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                            2. Control de Equipos
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="tareas">
+                        <a href="#tareas">
+                            <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                            3. Asignación de Tareas
+                        </a>
+                    </li>
+                    <li class="nav-item" data-target="seguimiento">
+                        <a href="#seguimiento">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            4. Auditoría y GPS
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Acciones Rápidas -->
+                <button class="print-btn" onclick="window.print()">
+                    <svg viewBox="0 0 24 24"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                    Imprimir Manual (PDF)
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido del Manual -->
+        <main>
+            
+            <!-- SECCIÓN: INTRODUCCIÓN E INICIO DE SESIÓN -->
+            <section id="intro" class="content-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    Introducción e Inicio de Sesión
+                </h2>
+                
+                <p>
+                    Bienvenido al <strong>Manual Interno de Gestión de Auvo (2workers)</strong> para <strong>Eco Ingeniería CR</strong>. La plataforma Auvo es nuestra herramienta central de gestión de servicios en campo (<em>Field Service Management</em>), y permite coordinar las visitas técnicas, dar seguimiento de ubicación a nuestros colaboradores, documentar mantenimientos de equipos de climatización y energía solar, y emitir reportes profesionales directamente a nuestros clientes finales.
+                </p>
+
+                <h3 class="subsection-title">Acceso y Credenciales</h3>
+                <p>
+                    Para ingresar al sistema desde cualquier computadora de oficina, accede a la siguiente dirección web:
+                    <a href="https://2workers.me/" target="_blank" class="highlight-text">https://2workers.me/</a>
+                </p>
+
+                <div class="info-box important">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 2 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <div>
+                        <strong>Credenciales Generales de Administración:</strong><br>
+                        <strong>Usuario:</strong> <code>airecostarica@gmail.com</code><br>
+                        <strong>Contraseña:</strong> <code>Pass.123</code>
+                    </div>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image12.png" alt="Pantalla de inicio de sesión de 2workers" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 1: Interfaz de Inicio de Sesión de la Plataforma Auvo (2workers).
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">Entorno Principal: Calendario de Tareas</h3>
+                <p>
+                    Al iniciar sesión correctamente, el sistema se abrirá por defecto en el **Calendario de Tareas**. Esta es la pantalla operativa básica. Aquí se visualizan las asignaciones diarias y semanales de los técnicos organizadas en bloques de tiempo. Cada barra de tarea cuenta con un color que representa su estado actual en tiempo real.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image26.png" alt="Vista del calendario de 2workers con colores" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 2: Calendario General de Asignaciones y Estados de Tarea.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">Significado de los Colores de Estado</h3>
+                <p>
+                    Es indispensable que el gestor administrativo conozca qué representa cada color para realizar llamadas de atención a los técnicos o reportar avances a la gerencia:
+                </p>
+
+                <div class="color-legend-grid">
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-abierto);"></div>
+                        <div class="color-info">
+                            <span class="color-name">Abierto (Rojo)</span>
+                            <span class="color-desc">Creada/Asignada. El técnico no ha iniciado ruta.</span>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-camino);"></div>
+                        <div class="color-info">
+                            <span class="color-name">En Camino (Azul)</span>
+                            <span class="color-desc">Técnico en ruta hacia el cliente (Traslado).</span>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-ejecucion);"></div>
+                        <div class="color-info">
+                            <span class="color-name">En Ejecución (Verde)</span>
+                            <span class="color-desc">Técnico en el sitio realizando el trabajo.</span>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-pausada);"></div>
+                        <div class="color-info">
+                            <span class="color-name">Pausada (Rosa)</span>
+                            <span class="color-desc">Trabajo suspendido (falta repuesto/almuerzo).</span>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-pendientes);"></div>
+                        <div class="color-info">
+                            <span class="color-name">Con Pendientes (Amarillo)</span>
+                            <span class="color-desc">Tarea finalizada con detalles por resolver.</span>
+                        </div>
+                    </div>
+                    <div class="color-card">
+                        <div class="color-badge" style="background-color: var(--status-completado);"></div>
+                        <div class="color-info">
+                            <span class="color-name">Sin Pendientes (Gris)</span>
+                            <span class="color-desc">Tarea finalizada al 100% satisfactoriamente.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-box tip">
+                    <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+                    <p>
+                        <strong>Visualización Rápida (Hover):</strong> Si colocas el cursor del ratón (haces hover) sobre cualquier barra de tarea del calendario sin hacer clic, el sistema desplegará un globo emergente con los detalles rápidos: nombre del cliente, dirección exacta, colaborador asignado y horario previsto.
+                    </p>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image22.png" alt="Información básica en hover" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 3: Información rápida emergente al posicionarse sobre una tarea.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PASO 1 - GESTIÓN DE CLIENTES -->
+            <section id="clientes" class="content-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                    Paso 1: Verificación y Creación del Cliente
+                </h2>
+                
+                <p>
+                    Para poder asignar un trabajo, primero debemos tener al cliente registrado en la base de datos de Auvo.
+                </p>
+
+                <div class="info-box warning">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <p>
+                        <strong>¡EVITE LA DUPLICIDAD DE DATOS!</strong> Dado que manejamos muchos clientes recurrentes en Costa Rica, antes de registrar uno nuevo, realice una búsqueda rápida por su Razón Social o Nombre Comercial para validar si ya cuenta con registro en el sistema.
+                    </p>
+                </div>
+
+                <h3 class="subsection-title">1. Navegar al Registro de Clientes</h3>
+                <p>
+                    Dirígete al menú principal a la izquierda y sigue la ruta: <strong>Registros</strong> &gt; <strong>Clientes y Proveedores</strong> &gt; <strong>Clientes</strong>.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image23.png" alt="Navegación en el menú para clientes" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 4: Ubicación de Clientes en la barra de navegación lateral.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">2. Llenar el Formulario "Adicionar Cliente"</h3>
+                <p>
+                    Haz clic en el botón verde <strong>Adicionar Cliente</strong>. En el formulario emergente, introduce la información proporcionada por el CRM o el departamento de ventas:
+                </p>
+                <ul>
+                    <li><strong>Nombre Comercial / Nombre Completo:</strong> Nombre público o comercial del cliente.</li>
+                    <li><strong>Número Telefónico:</strong> Indispensable para que el técnico de Eco Ingeniería coordine su llegada o resuelva dudas de acceso.</li>
+                    <li><strong>Clientes Corporativos:</strong> Si el cliente pertenece a una empresa matriz o local secundario, utiliza la convención de agregar la referencia entre paréntesis. Ejemplo: <em>Juan Pérez (Walmart Curridabat)</em> o <em>Sucursal Alajuela (Banco Nacional)</em>.</li>
+                </ul>
+
+                <div class="screenshot-container">
+                    <img src="assets/image1.png" alt="Formulario Adicionar Cliente" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 5: Campos básicos de creación del cliente.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">3. Georreferenciación de Precisión (Latitud y Longitud)</h3>
+                <p>
+                    En Eco Ingeniería CR es mandatorio que las ubicaciones cuenten con coordenadas exactas de <strong>latitud y longitud</strong>. Si solo introduces una dirección escrita, el GPS de los técnicos fallará, impidiendo que realicen el check-in correcto en la app móvil.
+                </p>
+
+                <div class="coordinates-helper">
+                    <strong>Pasos para la extracción de coordenadas del CRM o Google Maps:</strong>
+                    <ol>
+                        <li>Abre el enlace de ubicación proporcionado por el cliente en el CRM de ventas.</li>
+                        <li>Si te envía a Google Maps, observa la barra de direcciones del navegador. Las coordenadas están representadas por dos números decimales precedidos por el símbolo de arroba <code>@</code>.</li>
+                        <li>Ejemplo: En el enlace <code>https://www.google.com/maps/place/.../@9.932454,-84.079872,17z...</code>, la latitud es <code>9.932454</code> y la longitud es <code>-84.079872</code>. Copia estos números exactamente.</li>
+                    </ol>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image25.png" alt="Pantalla de extracción de coordenadas" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 6: Ejemplo de extracción de latitud y longitud desde CRM / Mapas.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">4. Ingreso de Coordenadas y Detalles Físicos</h3>
+                <p>
+                    Pega las coordenadas extraídas en los campos correspondientes dentro de Auvo. Confirma visualmente que el alfiler del mapa en 2workers señale exactamente la misma ubicación que en Google Maps.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image10.png" alt="Pega de coordenadas en Auvo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 7: Ingreso manual de coordenadas geográficas en el mapa de Auvo.
+                    </div>
+                </div>
+
+                <p>
+                    Posteriormente, en el campo de **Dirección**, complementa la información agregando señas específicas locales costarricenses: número de casa, nombre del condominio o local comercial, color de la fachada, y puntos de referencia cercanos (ej. "50m norte de la iglesia católica").
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image8.png" alt="Detalle de dirección y referencias" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 8: Descripción textual de la dirección con señas particulares y puntos de referencia.
+                    </div>
+                </div>
+
+                <p>
+                    Para finalizar y consolidar los datos de este nuevo cliente, presione el botón <strong>Guardar</strong>.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image15.png" alt="Guardado del cliente" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 9: Guardar ficha de cliente en el sistema.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PASO 2 - GESTIÓN DE EQUIPOS -->
+            <section id="equipos" class="content-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24"><path d="M22 2H2v20l4-4h16V2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                    Paso 2: Inventario e Instalación de Equipos
+                </h2>
+                
+                <p>
+                    Para llevar un control del historial de mantenimientos en Eco Ingeniería CR, asociamos a cada cliente sus respectivos equipos de aire acondicionado o sistemas solares. De este modo, los técnicos sabrán exactamente qué equipo deben intervenir.
+                </p>
+
+                <h3 class="subsection-title">1. Acceder a Inventarios y Servicios</h3>
+                <p>
+                    Ingresa en el menú lateral a la opción <strong>Inventarios y Servicios</strong>.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image28.jpg" alt="Menú Inventario y Servicios" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 10: Navegación a Inventarios y Servicios en el panel de Auvo.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">2. Registrar un Nuevo Equipo</h3>
+                <p>
+                    Una vez dentro de la sección de Equipos, presiona el botón **Agregar Nuevo** (o el símbolo de suma verde).
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image16.png" alt="Botón agregar nuevo equipo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 11: Selección de Adicionar nuevo Equipo.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">3. Asociar al Cliente e Identificar el Área Físcia</h3>
+                <p>
+                    En el formulario del equipo realiza las siguientes asignaciones críticas:
+                </p>
+                <ol>
+                    <li><strong>Buscar Cliente:</strong> Digita y selecciona el cliente que acabas de crear o verificar en el paso 1.</li>
+                    <li><strong>Área Física / Ubicación del Equipo:</strong> Define el espacio físico específico del inmueble donde está o estará montado el equipo. Ejemplo: <em>Sala-Comedor</em>, <em>Habitación Principal</em>, <em>Cuarto de Niños</em>, <em>Oficina Gerencia</em>, <em>Site de Servidores</em>. Esto es vital para que el técnico no intervenga un equipo erróneo en visitas de mantenimiento multi-equipos.</li>
+                </ol>
+
+                <div class="screenshot-container">
+                    <img src="assets/image20.png" alt="Asociar cliente al equipo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 12: Búsqueda y vinculación del cliente propietario en el equipo.
+                    </div>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image17.png" alt="Establecer área del equipo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 13: Definición del área física (ej. Sala-Comedor) en la ficha del equipo.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">4. Datos del Suministro: Tipo de Equipo y Número de Serie</h3>
+                <p>
+                    Para equipos que se están suministrando e instalando nuevos, o para llevar un registro estricto de garantía:
+                </p>
+                <ul>
+                    <li>Actualiza la descripción técnica del tipo de equipo (marca, capacidad en BTU, tecnología Split, Cassette, Ducto, etc.).</li>
+                    <li>Digita de forma obligatoria el **Número de Serie** del compresor o del módulo solar.</li>
+                </ul>
+
+                <div class="screenshot-container">
+                    <img src="assets/image27.png" alt="Actualización de tipo y seriales" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 14: Ingreso de especificaciones técnicas y seriales del equipo.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">5. Guardar Cambios</h3>
+                <p>
+                    Confirma que toda la información técnica esté completa y presiona <strong>Guardar</strong>.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image5.png" alt="Confirmación de guardado de equipo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 15: Guardar registro de equipo del cliente.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PASO 3 - CREACIÓN DE TAREAS -->
+            <section id="tareas" class="content-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-4.18C14.4 1.84 13.3 1 12 1c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm2 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+                    Paso 3: Creación y Programación de Tareas
+                </h2>
+                
+                <p>
+                    Con el cliente registrado y su equipo debidamente inventariado, procedemos a generar la orden de trabajo (tarea) para el técnico.
+                </p>
+
+                <h3 class="subsection-title">1. Iniciar Creación de Tarea</h3>
+                <p>
+                    Vuelve al panel de Inicio o Calendario y haz clic sobre el botón flotante o menú **Adicionar Tarea**.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image24.png" alt="Clic en Adicionar tarea" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 16: Ubicación del botón de creación de nuevas tareas.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">2. Asignar Colaborador, Fecha, Hora y Tipo</h3>
+                <p>
+                    En la sección de detalles generales, define los siguientes parámetros:
+                </p>
+                <ul>
+                    <li><strong>Colaborador (Responsable):</strong> Selecciona el grupo técnico asignado (ej. <em>Grupo A</em>, <em>Grupo B</em>, <em>Grupo C</em> o <em>Principal</em>).</li>
+                    <li><strong>Fecha de la Tarea:</strong> Día en el que se efectuará el servicio.</li>
+                    <li><strong>Hora aproximada:</strong> Hora estimada de llegada al sitio.</li>
+                    <li><strong>Tipo de Tarea:</strong> Selecciona el tipo correspondiente al contrato o venta (Mantenimiento Preventivo, Mantenimiento Correctivo, Instalación de Aire, Visita de Inspección, etc.).</li>
+                </ul>
+
+                <div class="screenshot-container">
+                    <img src="assets/image2.png" alt="Formulario de asignación de tarea" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 17: Asignación de técnico, fecha, hora y tipo de servicio.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">3. Seleccionar el Formulario Digital</h3>
+                <p>
+                    En el campo **Formulario**, despliega las opciones y selecciona el formato digital específico que los técnicos deben rellenar en su aplicación móvil. Cada tipo de servicio tiene un formulario particular (ej. checklist de mantenimiento, reporte de instalación o protocolo de arranque de sistemas de climatización).
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image4.png" alt="Selección de formulario" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 18: Vinculación del formulario digital correspondiente a la tarea.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">4. Descripción del Servicio y Tipo de Check-in</h3>
+                <p>
+                    Completa la sección introduciendo la descripción detallada del trabajo:
+                </p>
+                <ul>
+                    <li><strong>Descripción:</strong> Copia y pega textualmente la descripción de la Orden de Servicio (OS) proporcionada por el vendedor o el CRM. Indica detalles del trabajo a realizar (ej. "Limpieza de serpentines y revisión de presiones").</li>
+                    <li><strong>Tipo de Check-in:</strong> Seleccione obligatoriamente **Manual**. Esto obliga al técnico a reportar en la aplicación de forma manual los estados **"En Camino"** (para registrar traslado) y **"Llegué"** (para registrar labor efectiva en sitio).</li>
+                </ul>
+
+                <div class="screenshot-container">
+                    <img src="assets/image18.png" alt="Descripción y check-in manual" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 19: Ingreso de descripción operativa y configuración de check-in manual.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">5. Asignar Ubicación del Cliente</h3>
+                <p>
+                    Cambia a la pestaña **Ubicación** dentro del modal de la tarea. Escribe el nombre del cliente creado previamente y selecciónalo de la lista emergente. Esto enlazará automáticamente las coordenadas geográficas que registramos anteriormente.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image3.png" alt="Búsqueda de ubicación del cliente" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 20: Asignación de la ubicación georreferenciada del cliente a la tarea.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">6. Asignar el Equipo Específico</h3>
+                <p>
+                    Cambia a la pestaña **Equipos**. Selecciona el equipo del cliente creado en el Paso 2 (ej. aire acondicionado de la Sala-Comedor). Esto es sumamente importante, ya que asocia directamente esta orden de trabajo a la hoja de vida física de ese equipo. Posteriormente, presione <strong>Guardar</strong>.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image19.png" alt="Selección del equipo de la tarea" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 21: Vinculación de los equipos a ser intervenidos en la visita.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">7. Verificación Final de la Asignación</h3>
+                <p>
+                    El sistema te mostrará un resumen final de la tarea creada. Verifica minuciosamente que:
+                </p>
+                <ul>
+                    <li>El **grupo asignado** sea el correcto.</li>
+                    <li>La **dirección** e indicaciones adicionales estén bien plasmadas.</li>
+                    <li>Si por alguna razón necesitas modificar una observación o forzar la finalización manual de la tarea (si un técnico no pudo reportarla), puedes realizarlo en esta vista de gestión de detalles.</li>
+                </ul>
+
+                <div class="screenshot-container">
+                    <img src="assets/image9.png" alt="Resumen de la tarea creada" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 22: Confirmación del resumen general de la tarea y edición administrativa.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PASO 4 - AUDITORÍA Y SEGUIMIENTO -->
+            <section id="seguimiento" class="content-card">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    Paso 4: Auditoría, Informes y Monitoreo GPS
+                </h2>
+                
+                <p>
+                    Como gestor, tu labor no termina al asignar la tarea. Debes fiscalizar que la información recolectada por los técnicos sea correcta antes de dar el servicio por cerrado y compartir los reportes.
+                </p>
+
+                <h3 class="subsection-title">1. Fiscalizar el Llenado de Formularios</h3>
+                <p>
+                    Para revisar el avance del llenado de los técnicos durante su jornada, haz clic en el botón **Más Información** en la tarea del calendario. Esto desplegará los campos del formulario que están siendo completados.
+                </p>
+
+                <div class="info-box important">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <p>
+                        <strong>Control de Calidad Crucial:</strong> En mantenimientos multi-equipos, verifica siempre que los técnicos seleccionaron el equipo que corresponde (que la ubicación o el número de serie ingresado por el técnico en el checklist coincida con el equipo asignado administrativamente).
+                    </p>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image14.png" alt="Vista detallada de avance del formulario" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 23: Auditoría y revisión de los campos completados por los técnicos.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">2. Validación y Copia de la OS Digital (Informe de Cliente)</h3>
+                <p>
+                    Una vez la tarea es marcada como finalizada, Auvo genera un enlace de **OS Digital (Orden de Servicio Digital)**. 
+                </p>
+
+                <div class="info-box tip">
+                    <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7zm2.85 11.1l-.85.6V16h-4v-2.3l-.85-.6C7.8 12.16 7 10.63 7 9c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.63-.8 3.16-2.15 4.1z"/></svg>
+                    <p>
+                        <strong>Buenas Prácticas de Entrega:</strong> Copia el enlace de la OS Digital y ábrelo en una nueva pestaña del navegador para validar la ortografía de los técnicos, la calidad de las fotografías adjuntas y que las firmas del cliente se hayan capturado correctamente. Este reporte es la cara visible de <strong>Eco Ingeniería CR</strong> ante el cliente.
+                    </p>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image6.png" alt="Obtención del enlace de la OS Digital" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 24: Enlace y vista previa del reporte final del cliente (OS Digital).
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">3. Vista de Equipos y Formularios no Completados</h3>
+                <p>
+                    Si necesitas rastrear cuáles equipos están pendientes de completar o deseas verificar la plantilla o contenido de algún formulario para capacitar a un nuevo técnico, ingresa a la sección de control de formularios. Puedes buscar y filtrar por nombres o códigos de formulario específicos para modificarlos si la administración lo solicita.
+                </p>
+
+                <div class="screenshot-container">
+                    <img src="assets/image21.png" alt="Equipos y formularios pendientes" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 25: Panel de búsqueda de equipos pendientes e historial.
+                    </div>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image7.png" alt="Buscador de plantillas de formularios" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 26: Buscador y gestor de plantillas de formularios de trabajo.
+                    </div>
+                </div>
+
+                <h3 class="subsection-title">4. Monitoreo GPS en Tiempo Real (Localización de Técnicos)</h3>
+                <p>
+                    Si pierdes comunicación directa por teléfono con alguna cuadrilla y necesitas verificar su estado o ubicación en carretera o en el sitio de trabajo:
+                </p>
+                <ol>
+                    <li>Navega en el menú a: <strong>Operación</strong> &gt; <strong>Mapa</strong>.</li>
+                    <li>Asegúrate de que los teléfonos asignados a los técnicos de la empresa tengan siempre el <strong>GPS activado</strong> en modo de alta precisión y con datos activos.</li>
+                </ol>
+
+                <div class="screenshot-container">
+                    <img src="assets/image13.png" alt="Menú Operación Mapa" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 27: Acceso al mapa de operaciones en tiempo real.
+                    </div>
+                </div>
+
+                <p>
+                    En la pantalla del mapa puedes filtrar para visualizar cuadrillas específicas o a todos los técnicos de forma simultánea. Puedes filtrar por cliente para saber qué cuadrilla está más cerca de un servicio de emergencia.
+                </p>
+
+                <div class="info-box tip">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    <p>
+                        <strong>Código del Alfiler del Mapa (GPS):</strong> Si el marcador (alfiler) del técnico se muestra de **color verde**, significa que el técnico se encuentra físicamente en el perímetro del cliente y realizando el trabajo con check-in activo. Si está en gris o rojo, indica inactividad o desconexión del GPS.
+                    </p>
+                </div>
+
+                <div class="screenshot-container">
+                    <img src="assets/image11.png" alt="Vista del mapa GPS en Auvo" onclick="openModal(this)">
+                    <div class="caption">
+                        Captura 28: Mapa de georreferenciación de técnicos y estados de ruta (Verde: En sitio).
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modal del Visualizador de Imágenes -->
+    <div id="imgModal" class="image-modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img class="image-modal-content" id="modalImg">
+        <div id="modalCaption" class="image-modal-caption"></div>
+    </div>
+
+    <!-- Footer Corporativo -->
+    <footer>
+        <p>&copy; 2026 Eco Ingeniería CR. Todos los derechos reservados.</p>
+        <p>Departamento de Operaciones | Soporte Técnico Interno Auvo</p>
+    </footer>
+
+    <script>
+        // --- MOTOR DE BÚSQUEDA INTERACTIVO EN TIEMPO REAL ---
+        const searchInput = document.getElementById('manualSearch');
+        const sections = document.querySelectorAll('main section');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        searchInput.addEventListener('input', function() {
+            const query = searchInput.value.toLowerCase().trim();
+
+            if (query === '') {
+                // Restaurar vista original si está vacío
+                sections.forEach(sec => sec.style.display = 'block');
+                return;
+            }
+
+            sections.forEach(section => {
+                const textContent = section.innerText.toLowerCase();
+                if (textContent.includes(query)) {
+                    section.style.display = 'block';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+
+        // --- NAVEGACIÓN Y DETECCIÓN ACTIVA DE SECCIÓN ---
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(li => {
+                li.classList.remove('active');
+                if (li.getAttribute('data-target') === current) {
+                    li.classList.add('active');
+                }
+            });
+        });
+
+        // --- VISUALIZADOR DE IMÁGENES (LIGHTBOX) ---
+        const modal = document.getElementById('imgModal');
+        const modalImg = document.getElementById('modalImg');
+        const modalCaption = document.getElementById('modalCaption');
+
+        function openModal(element) {
+            modal.classList.add('show');
+            modalImg.src = element.src;
+            modalCaption.innerText = element.nextElementSibling ? element.nextElementSibling.innerText : element.alt;
+            document.body.style.overflow = 'hidden'; // Bloquear scroll de fondo
+        }
+
+        function closeModal() {
+            modal.classList.remove('show');
+            document.body.style.overflow = 'auto'; // Habilitar scroll
+        }
+
+        // Cerrar con tecla Escape
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
